@@ -1,0 +1,109 @@
+/* EyeVolution site — same type and palette as the app's Home screen. */
+@font-face { font-family: 'Instrument Sans'; src: url(fonts/instrument-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-italic.woff2) format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url(fonts/source-sans-3.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --bg: #000;
+  --panel: #0b0a08;
+  --line: #2a2620;
+  --gold: #d8bd91;
+  --gold-soft: rgba(216, 189, 145, .14);
+  --ink: #f7f1e7;
+  --body: #e6dfd4;
+  --muted: #a8a29a;
+  --faint: #77746f;
+  --ui: 'Instrument Sans', -apple-system, system-ui, sans-serif;
+  --editorial: 'Fraunces', Georgia, serif;
+  --reading: 'Source Sans 3', 'Instrument Sans', -apple-system, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 18px/1.65 var(--reading); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--gold); text-decoration-color: rgba(216, 189, 145, .4); text-underline-offset: 4px; }
+a:hover { color: #f0dbb7; text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+::selection { background: rgba(216, 189, 145, .35); }
+
+/* ---------- Landing ---------- */
+.hero {
+  position: relative;
+  min-height: calc(100svh - 90px);
+  display: grid;
+  place-items: center;
+  padding: 72px 24px 56px;
+  text-align: center;
+  overflow: hidden;
+}
+/* The warm haze of the app's sleeping light. */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 44%;
+  width: 900px; height: 900px;
+  translate: -50% -50%;
+  background: radial-gradient(circle closest-side,
+    rgba(255, 240, 212, .16) 0, rgba(255, 240, 212, .10) 22%, rgba(255, 240, 212, .05) 42%,
+    rgba(255, 240, 212, .018) 64%, rgba(255, 240, 212, 0) 100%);
+  pointer-events: none;
+  animation: breathe 9s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: .75; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+.hero__inner { position: relative; display: grid; justify-items: center; }
+.hero__icon {
+  width: 112px; height: 112px;
+  border-radius: 26px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 80px rgba(255, 228, 180, .16);
+}
+.hero__wordmark { width: min(78vw, 420px); margin: 40px 0 0; }
+.hero__tagline { margin: 18px 0 0; color: #d6cdbf; font: 400 clamp(20px, 2.4vw, 26px)/1.3 var(--ui); }
+.hero__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
+.button.button--ghost { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px rgba(216, 189, 145, .5); }
+.button.button--ghost:hover { background: rgba(216, 189, 145, .1); color: #f0dbb7; }
+
+.eyebrow { margin: 0; color: var(--gold); font: 500 13px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 40px 24px 56px; text-align: center; color: var(--faint); font: 400 14px/1.6 var(--ui); }
+.footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 16px; }
+.footer nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.footer nav a:hover, .footer nav a[aria-current='page'] { color: var(--gold); }
+.footer p { margin: 0; }
+.footer--bare { border-top: 0; padding-top: 0; }
+
+/* ---------- Document pages (privacy, support) ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 760px; margin: 0 auto; padding: 28px 24px 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img:first-child { width: 36px; height: 36px; border-radius: 9px; }
+.brand img:last-child { width: 132px; }
+.topbar nav { display: flex; gap: 20px; font: 400 15px/1 var(--ui); }
+.topbar nav a { color: var(--muted); text-decoration: none; }
+.topbar nav a:hover, .topbar nav a[aria-current='page'] { color: var(--gold); }
+
+.doc { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+.doc h1 { margin: 16px 0 0; color: var(--ink); font: 400 clamp(36px, 6vw, 54px)/1.1 var(--editorial); letter-spacing: -.015em; }
+.doc .eyebrow { text-align: left; }
+.doc .doc__meta { margin: 18px 0 0; color: var(--muted); font: 400 15px/1.5 var(--ui); }
+.doc__summary { margin: 40px 0 8px; padding: 24px 26px; border: 1px solid rgba(216, 189, 145, .28); border-radius: 18px; background: var(--gold-soft); }
+.doc__summary p { margin: 0; color: var(--ink); }
+.doc__summary ul { margin: 12px 0 0; padding-left: 20px; }
+.doc__summary li { margin: 4px 0; }
+.doc h2 { margin: 56px 0 12px; color: var(--ink); font: 400 26px/1.25 var(--editorial); }
+.doc p, .doc li { max-width: 68ch; }
+.doc p { margin: 0 0 14px; }
+.contact-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 40px 0 8px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.contact-card p { margin: 0; color: var(--muted); font: 400 15px/1.5 var(--ui); }
+.contact-card strong { display: block; color: var(--ink); font: 500 18px/1.4 var(--ui); }
+.button { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--gold); color: #120f0a; font: 600 15px/1 var(--ui); text-decoration: none; }
+.button:hover { background: #ead2a8; color: #120f0a; }
+
+@media (max-width: 420px) {
+  body { font-size: 17px; }
+  .topbar nav { gap: 14px; font-size: 14px; }
+  .brand img:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
